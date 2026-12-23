@@ -1051,18 +1051,17 @@ public abstract partial class SharedPhysicsSystem
             var xform = bodyEnt.Comp2;
 
             var linVelocity = linearVelocities[offset + i];
-            var physicsDirtied = false;
 
             if (!float.IsNaN(linVelocity.X) && !float.IsNaN(linVelocity.Y))
             {
-                physicsDirtied |= SetLinearVelocity(uid, linVelocity, false, body: body);
+                SetLinearVelocity(uid, linVelocity, body: body);
             }
 
             var angVelocity = angularVelocities[offset + i];
 
             if (!float.IsNaN(angVelocity))
             {
-                physicsDirtied |= SetAngularVelocity(uid, angVelocity, false, body: body);
+                SetAngularVelocity(uid, angVelocity, body: body);
             }
 
             // Temporary NaN guards until PVS is fixed.
@@ -1073,11 +1072,6 @@ public abstract partial class SharedPhysicsSystem
                     xform.LocalPosition + position,
                     xform.LocalRotation + angle,
                     xform);
-            }
-
-            if (physicsDirtied)
-            {
-                Dirty(uid, body);
             }
         }
     }
