@@ -25,11 +25,6 @@ jobs:
         with:
           submodules: true
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4.1.0
-        with:
-          dotnet-version: 10.0.x
-
       - name: Install dependencies
         run: dotnet restore /p:TargetOS=${{ matrix.targetOS }}
       - name: Build Debug
